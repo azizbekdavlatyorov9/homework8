@@ -16,7 +16,7 @@ const checkAdmin = (req, res, next) => {
 
   try {
     const decode = jwt.verify(token, process.env.SECRET_KEY);
-    req.user(decode);
+    req.user = decode;
 
     if(req.user.role !== "admin"){
       return res.status(403).json({
